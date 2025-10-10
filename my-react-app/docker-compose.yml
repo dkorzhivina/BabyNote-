@@ -1,0 +1,13 @@
+version: "3.9"
+services:
+  service-a:
+    build: ./microservices/service-a
+    ports: ["3001:3001"]
+    networks: [backend]
+  service-b:
+    build: ./microservices/service-b
+    environment: ["NOTES_URL=http://service-a:3001/api/notes"]
+    depends_on: [service-a]
+    ports: ["3002:3002"]
+    networks: [backend]
+networks: { backend: { driver: bridge } }
